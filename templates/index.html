@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Art Generator</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: monospace;
+            background: #d6cfe2;
+            color: #2C2C2A;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+        }
+
+        .page {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-ascii {
+            font-size: 11px;
+            line-height: 1.2;
+            color: #2C2C2A;
+            white-space: pre;
+            display: inline-block;
+        }
+
+        /* CARD */
+        .card {
+            background: #ffffff;
+            border: 1px solid #d3d1c7;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* LABELS */
+        .input-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+            display: block;
+            letter-spacing: 0.05em;
+        }
+
+        /* TEXT INPUT */
+        .text-input {
+            width: 100%;
+            font-family: monospace;
+            font-size: 15px;
+            padding: 10px 14px;
+            background: #F1EFE8;
+            border: 1px solid #D3D1C7;
+            border-radius: 8px;
+            color: #2C2C2A;
+            resize: none;
+        }
+
+        /* BANNER BUTTONS */
+        .banner-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .banner-label {
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .banner-label input[type="radio"] {
+            display: none;
+        }
+
+        .banner-label span {
+            display: block;
+            padding: 10px 0;
+            border: 1px solid #D3D1C7;
+            border-radius: 8px;
+            background: #F1EFE8;
+            color: #666;
+            font-size: 13px;
+            font-family: monospace;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s;
+        }
+
+        .banner-label input[type="radio"]:checked + span {
+            border: 2px solid #534AB7;
+            color: #534AB7;
+            background: #EEEDFE;
+            font-weight: bold;
+        }
+
+        /* GENERATE BUTTON */
+        .generate-btn {
+            width: 100%;
+            margin-top: 1.25rem;
+            padding: 14px;
+            background: #FF6B35;
+            color: #ffffff;
+            border: 3px solid #CC4A1A;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: monospace;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 0.05em;
+            transition: background 0.15s, transform 0.1s;
+        }
+
+        .generate-btn:hover {
+            background: #CC4A1A;
+            transform: scale(1.01);
+        }
+
+        /* RESULT */
+        .result-pre {
+            font-family: monospace;
+            font-size: 12px;
+            line-height: 1.3;
+            color: #17dd21;
+            font-weight: bold;
+            white-space: pre;
+            overflow-x: auto;
+            padding: 1.25rem;
+            background: #000000;
+            border-radius: 8px;
+            border: 1px solid #F5C4B3;
+        }
+
+        /* ACTION BUTTONS */
+        .action-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: monospace;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+            border: 3px solid;
+            text-decoration: none;
+        }
+
+        .btn-back {
+            background: #2C2C2A;
+            color: #ffffff;
+            border-color: #000000;
+        }
+
+        .btn-back:hover {
+            background: #000000;
+            transform: scale(1.01);
+        }
+
+        /* TAG */
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 99px;
+            background: #EEEDFE;
+            color: #534AB7;
+            margin-bottom: 1rem;
+            letter-spacing: 0.06em;
+        }
+
+        /* FOOTER */
+        .footer-note {
+            font-size: 11px;
+            color: #999;
+            text-align: center;
+            padding-bottom: 1rem;
+        }
+
+        /* ERROR */
+        .error {
+            background: #fff0f0;
+            border: 1px solid #ffcccc;
+            color: #cc0000;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    {{if .Result}}
+    <!-- RESULT PAGE -->
+    <div class="card">
+        <span class="tag">result · {{.Banner}}</span>
+        <label class="input-label">YOUR ASCII ART</label>
+        <div class="result-pre">{{.Result}}</div>
+    </div>
+
+    <div class="action-row">
+        <a href="/" class="action-btn btn-back">
+            &#8592; back to generator
+        </a>
+    </div>
+
+    {{else}}
+    <!-- HOME PAGE -->
+    <div class="hero">
+
+        <pre class="hero-ascii">                  
+  __ _  ___  ___ (_)(_)  
+ / _` |/ __|/ __|| || | 
+| (_| |\__ \ (__ | || |
+ \__,_||___/\___||_||_|
+</pre>
+    </div>
+
+    {{if .Error}}
+    <div class="error">{{.Error}}</div>
+
+    {{end}}
+
+    <div class="card">
+        <span class="tag">new text</span>
+        <form action="/ascii-art" method="POST">
+            <label class="input-label">YOUR TEXT</label>
+            <textarea
+                class="text-input"
+                name="text"
+                rows="3"
+                placeholder="Type something...">{{.Text}}</textarea>
+
+            <div style="margin-top: 1.25rem;">
+                <label class="input-label">BANNER STYLE</label>
+                <div class="banner-row">
+                    <label class="banner-label">
+                        <input type="radio" name="banner" value="standard" checked>
+                        <span>standard</span>
+                    </label>
+                    <label class="banner-label">
+                        <input type="radio" name="banner" value="shadow">
+                        <span>shadow</span>
+                    </label>
+                    <label class="banner-label">
+                        <input type="radio" name="banner" value="thinkertoy">
+                        <span>thinkertoy</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="generate-btn">
+                &#9654; &nbsp;generate ascii art
+            </button>
+        </form>
+    </div>
+
+    <div class="footer-note">
+        supports standard · shadow · thinkertoy &nbsp;·&nbsp; printable ASCII characters only
+    </div>
+    {{end}}
+
+</div>
+</body>
+</html>
