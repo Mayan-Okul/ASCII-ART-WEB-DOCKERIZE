@@ -24,11 +24,12 @@ func AsciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	text := r.FormValue("text")
 	banner := r.FormValue("banner")
 
-	// Validate input
-	if banner == "" {
-		ErrorHandler(w, "Banner is required", http.StatusBadRequest)
-		return
-	}
+	// Validate input against the actual set of supported banners
+validBanners := map[string]bool{"standard": true, "shadow": true, "thinkertoy": true}
+if !validBanners[banner] {
+    ErrorHandler(w, "Invalid or missing banner", http.StatusBadRequest)
+    return
+}
 
 	// Generate ASCII art
 	result, err := generator.Generate(text, banner)
